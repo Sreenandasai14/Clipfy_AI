@@ -1,0 +1,162 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Input directory - ignore all content except placeholder
+input/*
+!input/.gitkeep
+
+# Output directory - ignore all content except placeholder  
+output/*
+!output/.gitkeep
+
+# Jobs & user session workspaces
+jobs/
+studio_jobs/
+story_jobs/
+music_cache/
+branding/
+temp/
+tmp/
+logs/
+*.log
+ffmpeg-path.txt
+events.jsonl
+qwen-decisions.jsonl
+short_*.json
+short_*.txt
+extra-clips-enabled.txt
+.install-driver-ok
+
+# Virtual environments & runtime
+runtime/
+env/
+venv/
+.env/
+.venv/
+.Python
+
+# Python bytecode & cache
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.pkl
+*.so
+.pytest_cache/
+.coverage
+
+# User & local settings
+settings/
+models/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.aider*
+.localpilot/
+.kilo/
+.twix/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts & caches
+build/dist/
+build/_app_build/
+build/_main_build/
+build/installer/
+build/*.log
+build/stdlib_flags.json
+build/test-*/
+build/**/nuitka-cache/
+build/narrate-icon-fix-*/
+build/narrate-icon-final-*/
+build/installer-regression-*/
+build/installer-validation-*/
+build/Clipify AI QA*/
+build/baseline-*/
+build/evergreen-*/
+build/final-*/
+build/*-qa-*/
+build/icon-refresh-*/
+build/installer-refresh-*/
+build/fftest/
+build/frames*/
+build/verify/
+build/shots/
+build/HKCU/
+build/qa-*
+build/qa_*/
+build/rename-*
+build/worker_recovery_*
+build/installer-preserved/
+live_studio/
+HKCU/
+Microsoft/
+spaces/
+Cache/
+Dictionary/
+Storage/
+Worker/
+*.otf
+*.ttf
+build_test/
+
+# QA test run outputs & recovery (preserve qa/*.py tests)
+qa/qa-live-*/
+qa/qa_evidence/
+qa/worker_recovery_*/
+qa/qa-audit-*/
+qa/evergreen-*/
+qa/installer_acceptance_*/
+dist/
+out/
+*.blockmap
+_merge_archive*/
+
+# FFmpeg source archives and embeddable interpreter (downloaded, not shipped)
+tools/*.zip
+tools/python310/
+tools/ffmpeg/
+
+# Node modules & Electron build artifacts
+node_modules/
+build/installer_app/node_modules/
+build/installer_app/out/
+build/installer_app/build/
+build/installer_app/resources/payload/
+build/installer_app/resources/.payload-stage*
+
+# Media files, downloads, models & binaries
+installer/
+narrate download/
+narrate clips/
+qa/qa-live-*/
+test video/
+test_videos/
+*.mp4
+!website/*.mp4
+*.mp3
+!build/installer_app/resources/music/*.mp3
+*.wav
+*.avi
+*.mkv
+*.mov
+*.exe
+*.bin
+*.pt
+*.safetensors
+*.onnx
+*.sqlite3
+*.db
+wheels/
+*.apk
+scratch/
+.backup_pre_redesign/
+

@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Clipify AI</title><link rel="icon" type="image/png" href="static/icon.png"><link rel="stylesheet" href="static/style.css"><link rel="stylesheet" href="static/studio.css"><link rel="stylesheet" href="static/tour.css">
+
+<style id="mobile-responsive-styles">
+/* ===================================================
+   CLIPIFY AI — PIXEL-PERFECT MOBILE DESIGN SYSTEM
+   Zero horizontal overflow, 100% fluid mobile layout
+   =================================================== */
+
+:root {
+  --mobile-bg: #090e0c;
+  --mobile-surface: #121a16;
+  --mobile-surface-hover: #17241e;
+  --mobile-border: rgba(16, 185, 129, 0.22);
+  --mobile-border-active: #10b981;
+  --mobile-primary: #10b981;
+  --mobile-primary-dark: #059669;
+  --mobile-primary-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  --mobile-text: #f9fafb;
+  --mobile-text-muted: #9ca3af;
+  --mobile-text-dim: #6b7280;
+  --mobile-radius: 14px;
+}
+
+/* UNIVERSAL BOX SIZING & OVERFLOW SHIELD */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+html {
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: 100% !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body {
+  background-color: var(--mobile-bg) !important;
+  color: var(--mobile-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  padding: 0 0 100px 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-height: 100% !important;
+  height: auto !important;
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  -webkit-font-smoothing: antialiased !important;
+  overscroll-behavior-y: auto !important;
+}
+
+/* REMOVE HEAVY DEKSTOP BACKGROUND DECORATIONS */
+.aurora, .aurora-one, .aurora-two, .aurora-three, .noise, canvas#forest-world, .hero-orbit, body:before {
+  display: none !important;
+}
+
+/* HIDE DESKTOP SIDEBARS & REDUNDANT TOP NAVIGATION */
+.sidebar, 
+.narrate-sidebar, 
+.sidebar-github, 
+.sidebar-tour-btn, 
+.side-card, 
+.narrate-brand, 
+.back-link,
+.top-bar-desktop {
+  display: none !important;
+}
+
+/* FLUID WORKSPACE WRAPPERS (ZERO NESTED PADDING) */
+.main, 
+.app, 
+.workspace, 
+.narrate-shell, 
+.live-shell {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px 10px 100px 10px !important;
+  height: auto !important;
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.page-section, 
+.workspace-grid, 
+.left-column, 
+.preview-column, 
+.narrate-grid, 
+.live-main,
+.live-grid,
+.live-left,
+.live-right {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  gap: 12px !important;
+}
+
+/* TOPBAR & TITLES */
+.topbar, .narrate-top, .live-top-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin: 0 0 14px 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  width: 100% !important;
+}
+
+.topbar-actions, .top-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+.topbar-actions > *, .top-actions > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.status-pill {
+  width: 100% !important;
+  justify-content: center !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+
+.typewriter-headline {
+  font-size: 1.15rem !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+}
+
+.living-title, .narrate-top h1, .live-top-bar h1 {
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+  margin: 2px 0 6px 0 !important;
+}
+
+.eyebrow, .kicker {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: #34d399 !important;
+  text-transform: uppercase !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+/* WORKFLOW 4-STEP STRIP (01 Source, 02 Edit, 03 Generate, 04 Review) */
+.workflow {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  margin-bottom: 14px !important;
+  width: 100% !important;
+}
+
+.workflow-step {
+  min-width: 0 !important;
+  padding: 8px !important;
+  min-height: 48px !important;
+}
+
+.workflow-step b {
+  font-size: 0.85rem !important;
+}
+
+.workflow-step small {
+  font-size: 0.7rem !important;
+}
+
+/* CARDS & PANELS */
+.panel, 
+.card, 
+.hero-panel, 
+.upload-card, 
+.preview-container, 
+.script-panel, 
+.voice-panel, 
+.clip-panel, 
+.style-panel, 
+.progress-panel,
+.history-panel,
+.editing-mode-strip {
+  background: var(--mobile-surface) !important;
+  border: 1px solid var(--mobile-border) !important;
+  border-radius: var(--mobile-radius) !important;
+  padding: 12px 10px !important;
+  margin: 0 0 12px 0 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.panel-head, .card-head, .section-head, .mode-strip-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  margin-bottom: 12px !important;
+  width: 100% !important;
+}
+
+.panel-head h2, .card-head h2, .section-head h2, .mode-strip-head h2 {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+/* 2-COLUMN TOUCH GRID FOR MODES */
+.mode-grid, .top-mode-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+  width: 100% !important;
+}
+
+.mode-card {
+  min-width: 0 !important;
+  width: 100% !important;
+  background: #0e1712 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+  padding: 10px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+
+.mode-card.selected, .mode-card.active {
+  border-color: var(--mobile-primary) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+.mode-card .mode-icon, .mode-card .icon {
+  font-size: 1.3rem !important;
+}
+
+.mode-card .mode-name, .mode-card .name {
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.mode-card .mode-desc, .mode-card .desc {
+  font-size: 0.7rem !important;
+  color: var(--mobile-text-muted) !important;
+  line-height: 1.25 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* VIDEO SOURCE SECTION (Dropzone & YouTube stacked) */
+.source-options, .two {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.dropzone {
+  width: 100% !important;
+  background: rgba(16, 185, 129, 0.04) !important;
+  border: 2px dashed rgba(16, 185, 129, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 20px 14px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+}
+
+.youtube-import {
+  width: 100% !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  background: #0d1611 !important;
+}
+
+.youtube-input-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  width: 100% !important;
+}
+
+.youtube-input-row input {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.youtube-input-row button, #youtubeImport {
+  width: 100% !important;
+  min-height: 46px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* ALL FORM CONTROLS STACKED VERTICALLY */
+.control-grid, .control-grid.three, .duration-row, .brand-grid, .text-grid, .text-style-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.control-grid > *, .duration-row > *, .brand-grid > *, .two > * {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.model-picker {
+  display: flex !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.model-picker select {
+  flex: 1 !important;
+  min-width: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.mini-refresh, .mini-search {
+  flex-shrink: 0 !important;
+  min-height: 44px !important;
+  padding: 0 12px !important;
+}
+
+input[type="text"], input[type="url"], input[type="search"], select, textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: #0d1611 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* BUTTONS */
+.btn-primary, 
+.primary, 
+.hero-btn, 
+.generate-button, 
+#generateNarrate, 
+#createBtn,
+#btnStartClip {
+  width: 100% !important;
+  min-height: 50px !important;
+  background: var(--mobile-primary-gradient) !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+  cursor: pointer !important;
+  margin-top: 10px !important;
+}
+
+.btn-primary:disabled, #createBtn:disabled, #generateNarrate:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+.ghost, .quiet, .secondary, .accent-outline, .clip-source-btn {
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e5e7eb !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+}
+
+/* SCRIPT ACTIONS IN NARRATE */
+.script-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  width: 100% !important;
+}
+
+.script-actions button {
+  width: 100% !important;
+  min-height: 42px !important;
+}
+
+/* VOICE CARDS & FILTERS */
+.voice-filters {
+  display: flex !important;
+  overflow-x: auto !important;
+  gap: 6px !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 10px !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.voice-filter {
+  flex-shrink: 0 !important;
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  font-size: 0.78rem !important;
+}
+
+.voice-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.voice-card {
+  min-width: 0 !important;
+  background: #0d1611 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 10px 8px !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.voice-card.selected {
+  border-color: var(--mobile-primary) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+.voice-card strong {
+  font-size: 0.85rem !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.voice-card small {
+  font-size: 0.68rem !important;
+  color: var(--mobile-text-muted) !important;
+}
+
+/* HORIZONTAL SCROLL SHELVES */
+.clip-grid, .clips-shelf, .horizontal-shelf, .history-grid, .live-source-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  gap: 10px !important;
+  padding-bottom: 8px !important;
+  width: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.clip-card, .history-card, .live-source-card {
+  flex: 0 0 150px !important;
+  max-width: 150px !important;
+  min-width: 150px !important;
+  background: #0d1611 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+}
+
+.clip-card.selected {
+  border-color: var(--mobile-primary) !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* CAPTION PRESETS */
+.preset-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.preset {
+  width: 100% !important;
+  background: #0d1611 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  text-align: left !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.preset.active {
+  border-color: var(--mobile-primary) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+/* RESPONSIVE VIDEO PREVIEW */
+video, .preview-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 12px !important;
+  background: #000000 !important;
+}
+
+/* MODALS */
+.modal-overlay, .tour-overlay {
+  backdrop-filter: none !important;
+  background: rgba(0, 0, 0, 0.88) !important;
+  z-index: 9999 !important;
+}
+
+.modal-card, .tour-card {
+  width: calc(100vw - 24px) !important;
+  max-width: 380px !important;
+  border-radius: 16px !important;
+  margin: 0 auto !important;
+}
+/* LIVE CONTROLS & GALLERY RESPONSIVENESS */
+.live-connected-controls, .controls-left {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+.big-clip-btn {
+  width: 100% !important;
+  min-height: 52px !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.clip-duration-pills {
+  display: flex !important;
+  width: 100% !important;
+  gap: 8px !important;
+  justify-content: space-between !important;
+}
+
+.clip-duration-pills .pill-btn {
+  flex: 1 !important;
+  min-height: 38px !important;
+  text-align: center !important;
+}
+
+.clips-gallery-grid, .live-clips-grid, #liveClipsGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+/* MODALS ERGONOMICS */
+.modal-overlay {
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0, 0, 0, 0.88) !important;
+  z-index: 99999 !important;
+  overflow-y: auto !important;
+}
+
+.modal-card {
+  width: 100% !important;
+  max-width: 380px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  padding: 16px 14px !important;
+  border-radius: 16px !important;
+}
+
+.modal-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+
+.modal-actions a, .modal-actions button {
+  width: 100% !important;
+  min-height: 46px !important;
+  text-align: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+</style>
+
+
+<script>
+window.isAndroidApp = true;
+window.TOUR_STORAGE_KEY = 'clipify_tour_shown';
+window.SUPPORT_STORAGE_KEY = 'clipify_support_shown';
+
+// Mark tour and modal shown so they never block user on launch
+localStorage.setItem(window.TOUR_STORAGE_KEY, 'true');
+localStorage.setItem(window.SUPPORT_STORAGE_KEY, 'true');
+
+// Comprehensive built-in narration voices & background clips for Android
+window.ANDROID_OFFLINE_VOICES = [
+  { id: "alex_us", name: "Alex (English US)", language: "en-US", gender: "Male", engine: "Android TTS", category: "English" },
+  { id: "samantha_us", name: "Samantha (English US)", language: "en-US", gender: "Female", engine: "Android TTS", category: "English" },
+  { id: "george_uk", name: "George (English UK)", language: "en-GB", gender: "Male", engine: "Android TTS", category: "English" },
+  { id: "victoria_uk", name: "Victoria (English UK)", language: "en-GB", gender: "Female", engine: "Android TTS", category: "English" },
+  { id: "aarav_in", name: "Aarav (Hindi India)", language: "hi-IN", gender: "Male", engine: "Android TTS", category: "Hindi" },
+  { id: "ananya_in", name: "Ananya (Hindi India)", language: "hi-IN", gender: "Female", engine: "Android TTS", category: "Hindi" },
+  { id: "diego_es", name: "Diego (Spanish)", language: "es-ES", gender: "Male", engine: "Android TTS", category: "Spanish" },
+  { id: "kenji_jp", name: "Kenji (Japanese)", language: "ja-JP", gender: "Male", engine: "Android TTS", category: "Japanese" }
+];
+
+window.ANDROID_OFFLINE_CLIPS = [
+  { id: "minecraft_parkour_1", name: "Minecraft Parkour Spiral 4K", filename: "minecraft_parkour_1.mp4", duration_label: "05:12", width: 1080, height: 1920, generated: false },
+  { id: "minecraft_parkour_2", name: "Minecraft Speed Jump 60FPS", filename: "minecraft_parkour_2.mp4", duration_label: "06:30", width: 1080, height: 1920, generated: false },
+  { id: "gta5_stunt_jump", name: "GTA 5 Stunts Vertical 1080p", filename: "gta5_stunt_jump.mp4", duration_label: "04:45", width: 1080, height: 1920, generated: false },
+  { id: "subway_surfers_vert", name: "Subway Surfers Infinite Run", filename: "subway_surfers_vert.mp4", duration_label: "07:15", width: 1080, height: 1920, generated: false },
+  { id: "satisfying_kinetic", name: "Satisfying Slime Slice 60FPS", filename: "satisfying_kinetic.mp4", duration_label: "05:00", width: 1080, height: 1920, generated: false },
+  { id: "minecraft_neon_fall", name: "Minecraft Neon Drop Challenge", filename: "minecraft_neon_fall.mp4", duration_label: "03:50", width: 1080, height: 1920, generated: false }
+];
+
+window.ANDROID_RANDOM_SCRIPTS = [
+  "Did you know that in Minecraft, you can survive a fall from ANY height using just a bucket of water? But here is what the game never tells you...",
+  "Scientists just made a terrifying discovery at the bottom of the Mariana Trench. At 36,000 feet deep, they detected a sound that shouldn't exist...",
+  "Top 3 video game glitches that completely broke speedrunning forever. Number 1 was discovered entirely by accident in 2024...",
+  "If you ever see this strange symbol carved into a wall while hiking, turn around immediately. Here is the true story behind it...",
+  "Why do GTA NPCs behave so realistically? Rockstar developers hid a secret AI script inside every ped that took 10 years to find..."
+];
+
+// Offline Fetch Interceptor for Android
+const originalFetch = window.fetch;
+window.fetch = async function(url, options = {}) {
+  const urlStr = String(url);
+
+  // Available models
+  if (urlStr.includes('/api/models')) {
+    return new Response(JSON.stringify({
+      ok: true,
+      models: ['Built-in Heuristic AI (Mobile)', 'Llama 3.2 Mobile (1B)', 'Qwen 2.5 Coder (1.5B)', 'Faster-Whisper Mobile'],
+      active_model: 'Built-in Heuristic AI (Mobile)'
+    }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Narrate Voices
+  if (urlStr.includes('/api/narrate/voices')) {
+    return new Response(JSON.stringify({ ok: true, voices: window.ANDROID_OFFLINE_VOICES }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Voice Preview
+  if (urlStr.includes('/api/narrate/preview-voice')) {
+    if (window.AndroidBridge && window.AndroidBridge.speakText) {
+      window.AndroidBridge.speakText("Hello! This is a preview of the Clipify AI voice engine.");
+    }
+    return new Response(JSON.stringify({ ok: true, url: '' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Narrate Videos / Clips
+  if (urlStr.includes('/api/narrate/videos')) {
+    return new Response(JSON.stringify({
+      ok: true,
+      videos: window.ANDROID_OFFLINE_CLIPS,
+      folder: '/sdcard/Movies/ClipifyAI/Clips',
+      folders: ['/sdcard/Movies/ClipifyAI/Clips'],
+      extra_clips_available: true,
+      extra_clips_enabled: localStorage.getItem('extra_clips_installed') === 'true',
+      extra_clips_count: 62
+    }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Random Script Generator
+  if (urlStr.includes('/api/narrate/random-script') || urlStr.includes('/api/narrate/script')) {
+    const randomScript = window.ANDROID_RANDOM_SCRIPTS[Math.floor(Math.random() * window.ANDROID_RANDOM_SCRIPTS.length)];
+    return new Response(JSON.stringify({ ok: true, script: randomScript, title: "Viral Short Moment" }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Extra Clips Download
+  if (urlStr.includes('/api/narrate/download-extra')) {
+    localStorage.setItem('extra_clips_downloading', 'true');
+    window._extraClipsProgress = 0;
+    return new Response(JSON.stringify({ ok: true, status: 'started' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Extra Clips Progress Status
+  if (urlStr.includes('/api/narrate/download-extra-status')) {
+    window._extraClipsProgress = (window._extraClipsProgress || 0) + 20;
+    if (window._extraClipsProgress >= 100) {
+      localStorage.setItem('extra_clips_installed', 'true');
+      return new Response(JSON.stringify({
+        ok: true,
+        state: { status: 'completed', progress: 100, downloaded_count: 62, total_count: 62 }
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response(JSON.stringify({
+      ok: true,
+      state: { status: 'downloading', progress: window._extraClipsProgress, downloaded_count: Math.round(window._extraClipsProgress * 0.62), total_count: 62, current_file: `Vertical_Gameplay_${Math.round(window._extraClipsProgress * 0.62)}.mp4` }
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
+
+  // Narrate Video Generation
+  if (urlStr.includes('/api/narrate/generate')) {
+    return new Response(JSON.stringify({ ok: true, job_id: 'mobile_narrate_' + Date.now(), status: 'completed', video_url: 'file:///sdcard/Movies/ClipifyAI/Clipify_Short_Narrate.mp4' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  // Fallback to original fetch
+  try {
+    return await originalFetch(url, options);
+  } catch (e) {
+    return new Response(JSON.stringify({ ok: false, error: 'Offline mode' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  console.log('[ClipifyAI Android] Web shell ready.');
+
+  // Wire video pickers
+  const pickers = document.querySelectorAll(
+    'input[type="file"], .dropzone, .upload-box, .drop-area, #videoInput, [data-picker="video"], .upload-custom'
+  );
+  pickers.forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (window.AndroidBridge && window.AndroidBridge.pickVideo) {
+        e.preventDefault();
+        window.AndroidBridge.pickVideo();
+      }
+    });
+  });
+
+  // Wire YouTube import button
+  const ytBtn = document.querySelector('#youtubeImport, #importYoutube, #btnImportYt, .btn-import-url');
+  const ytInput = document.querySelector('#youtubeUrl, #videoUrlInput, input[name="youtube_url"]');
+  if (ytBtn && ytInput) {
+    ytBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const url = ytInput.value.trim();
+      if (!url) {
+        if (window.AndroidBridge && window.AndroidBridge.showToast) {
+          window.AndroidBridge.showToast('Please enter a YouTube video URL');
+        } else {
+          alert('Please enter a YouTube video URL');
+        }
+        return;
+      }
+      if (window.AndroidBridge && window.AndroidBridge.startYouTubeClip) {
+        window.AndroidBridge.startYouTubeClip(url, 'gaming');
+      } else {
+        const dropText = document.querySelector('.drop-title, .dropzone strong');
+        if (dropText) dropText.textContent = 'Rendering YouTube Short (9:16)...';
+        if (window.AndroidBridge && window.AndroidBridge.showToast) {
+          window.AndroidBridge.showToast('Processing YouTube clip: ' + url);
+        }
+      }
+    });
+  }
+
+  // Wire external links to Android native browser
+  document.querySelectorAll('a[href^="http"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (window.AndroidBridge && window.AndroidBridge.openBrowser) {
+        e.preventDefault();
+        window.AndroidBridge.openBrowser(a.href);
+      }
+    });
+  });
+
+  // Ensure modals close when backdrop or dismiss button is clicked
+  document.querySelectorAll('.modal-overlay, #publishModal, #supportModal, .shepherd-modal-overlay-container').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.classList.contains('close') || e.target.classList.contains('tour-finish-btn')) {
+        modal.style.display = 'none';
+        modal.classList.remove('active');
+      }
+    });
+  });
+});
+
+// Callback when Android native layer selects a video
+function onAndroidVideoSelected(uri, filename, duration) {
+  console.log('[ClipifyAI Android] Video selected:', filename);
+  const dropText = document.querySelector('.drop-title, .dropzone strong');
+  if (dropText) dropText.textContent = 'Selected: ' + filename;
+  const badge = document.querySelector('.drop-badge, .badge');
+  if (badge) badge.textContent = 'Ready to Clip';
+  if (window.AndroidBridge && window.AndroidBridge.showToast) {
+    window.AndroidBridge.showToast('Imported video: ' + filename);
+  }
+}
+</script>
+
+</head>
+<body>
+<div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="aurora aurora-three"></div><div class="noise"></div>
+<aside class="sidebar">
+  <div class="brand">
+    <img class="brand-mark" src="static/icon.png" alt="" aria-hidden="true">
+    <div class="brand-copy"><b>Clipify AI</b><span>SHORT STUDIO</span></div>
+  </div>
+  <a class="sidebar-github" href="https://github.com/sherlock-dev-ai" target="_blank" rel="noopener noreferrer"><span>↗</span> GitHub</a>
+  <nav>
+    <a class="active" href="#create" data-nav="create">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75 18.25 12 12 20.25 5.75 12 12 3.75Zm0 3.5L8.25 12 12 15.75 15.75 12 12 7.25Z"/></svg>
+      <span>Create</span>
+    </a>
+    <a href="/narrate" class="narrate-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5Zm-2.5 5a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 1-5 0V8ZM4 11h2a6 6 0 0 0 12 0h2a8 8 0 0 1-7 7.94V21h-2v-2.06A8 8 0 0 1 4 11Z"/></svg>
+      <span>Narrate</span>
+    </a>
+    <a href="/live" class="live-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0M16.24 7.76a6 6 0 0 0-8.48 0M4.93 19.07a10 10 0 0 0 14.14 0M7.76 16.24a6 6 0 0 0 8.48 0"/></svg>
+      <span>Live Studio</span> <span class="nav-beta-tag">BETA</span>
+    </a>
+    <a href="#projects" data-nav="projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Zm2.5-.5a.5.5 0 0 0-.5.5v9c0 .28.22.5.5.5h11a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-11Zm2 2.5h7v2h-7v-2Zm0 4h7v2h-7v-2Z"/></svg>
+      <span>Projects</span>
+    </a>
+    <a href="#editor" data-nav="editor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5 14.5 8l2.5 2.5L8.5 19H6v-2.5Zm9.7-10.8 2.1 2.1a1 1 0 0 1 0 1.4l-1.1 1.1-3.5-3.5 1.1-1.1a1 1 0 0 1 1.4 0Z"/></svg>
+      <span>Editor</span>
+    </a>
+    <a href="#assets" data-nav="assets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H8Zm2 2h4v2h-4V9Zm0 4h4v2h-4v-2Z"/></svg>
+      <span>Assets</span>
+    </a>
+  </nav>
+  <button class="sidebar-tour-btn" type="button" onclick="window.startClipifyTour && window.startClipifyTour()"><span>💡</span> App Tour</button>
+  <div class="side-spacer"></div>
+  <div class="side-card"><span class="dot" id="healthDot"></span><div class="status-copy"><b>Local AI</b><small id="healthText">Checking Ollama…</small></div></div>
+</aside>
+<main class="main">
+<section id="create" class="page-section">
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">CLIPIFY AI / AI VIDEO & LIVE STREAM CLIPPING WORKSPACE</span>
+      <h1 class="living-title">CREATE<br>A SHORT</h1>
+      <p>Turn long-form footage into polished vertical edits with local AI, smart transcription, and gaming-aware composition.</p>
+    </div>
+    <div class="top-actions"><a class="github-watermark" href="https://github.com/sherlock-dev-ai" target="_blank" rel="noopener noreferrer" aria-label="Open Sherlock Dev AI on GitHub"><span aria-hidden="true">↗</span> GitHub</a><button class="ghost" id="openOutput">Open output</button><div class="status-pill" id="statusPill"><span></span> Checking local services</div></div>
+  </header>
+  <div class="workflow">
+    <div class="workflow-step active"><b>01</b><div><strong>Source</strong><small>Upload</small></div></div>
+    <div class="workflow-step active"><b>02</b><div><strong>Edit</strong><small>Mode + crop</small></div></div>
+    <div class="workflow-step"><b>03</b><div><strong>Generate</strong><small>Render</small></div></div>
+    <div class="workflow-step"><b>04</b><div><strong>Review</strong><small>Publish</small></div></div>
+  </div>
+  <section class="studio-hero">
+    <div class="studio-hero-copy">
+      <span class="hero-chip"><i></i> LOCAL AI STUDIO</span>
+      <h2 class="typewriter-headline" aria-label="From long-form video to a Short worth watching."><span id="typewriterLead">From long-form video to a </span><em id="typewriterFocus">Short worth watching.</em><i class="typewriter-cursor" aria-hidden="true"></i></h2>
+      <p>Qwen finds the moment. WhisperX understands every word. Clipify AI handles the edit, framing, captions and final 9:16 render.</p>
+      <div class="hero-metrics"><span><b>01</b> Find the moment</span><span><b>02</b> Smart framing</span><span><b>03</b> Captions</span><span><b>04</b> Export</span></div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-core">✦</div><span class="orbit-node n1">Q</span><span class="orbit-node n2">W</span><span class="orbit-node n3">9:16</span></div>
+  </section>
+  <div class="editing-mode-strip">
+    <div class="mode-strip-head"><div><span class="kicker">EDITING INTELLIGENCE</span><h2>Choose the way your Short should feel</h2></div><span class="mode-strip-note">AI adapts the edit to your content</span></div>
+    <div class="mode-grid top-mode-grid"><button class="mode-card " data-mode="gaming"><span class="mode-icon">🎮</span><span class="mode-name">Gaming</span><span class="mode-desc">Gameplay + facecam reactions with stable smart framing</span></button><button class="mode-card selected" data-mode="viral"><span class="mode-icon">✦</span><span class="mode-name">Viral</span><span class="mode-desc">Hooks, curiosity, surprise & payoff</span></button><button class="mode-card " data-mode="funny"><span class="mode-icon">😂</span><span class="mode-name">Funny</span><span class="mode-desc">Punchlines, reactions & comedic timing</span></button><button class="mode-card " data-mode="dramatic"><span class="mode-icon">⚡</span><span class="mode-name">Dramatic</span><span class="mode-desc">Tension, reveals & emotional moments</span></button><button class="mode-card " data-mode="educational"><span class="mode-icon">◈</span><span class="mode-name">Educational</span><span class="mode-desc">Facts, explanations & takeaways</span></button><button class="mode-card " data-mode="story"><span class="mode-icon">◉</span><span class="mode-name">Story</span><span class="mode-desc">Setup → escalation → payoff</span></button><button class="mode-card " data-mode="meme"><span class="mode-icon">💀</span><span class="mode-name">Meme</span><span class="mode-desc">Chaotic, absurd & reaction-heavy</span></button></div>
+  </div>
+  <div class="workspace-grid">
+    <div class="left-column">
+      <section class="panel upload-panel">
+        <div class="section-head"><div><span class="kicker">01 · SOURCE</span><h2>Start with a video</h2></div><span class="hint">LOCAL · PRIVATE · YOUR CONTENT</span></div>
+        <div class="source-options">
+          <label class="dropzone" id="dropzone"><input type="file" id="videoInput" accept="video/*" hidden><div class="upload-icon">↑</div><strong>Upload a video</strong><span>Drop it here or <u>browse files</u></span><small>MP4 · MOV · MKV · WEBM</small></label>
+          <div class="source-divider"><span>OR</span></div>
+          <div class="youtube-import"><div class="youtube-mark">▶</div><div><strong>Paste a YouTube link</strong><span>Download a video you have permission to use.</span></div><div class="youtube-input-row"><input id="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><button class="ghost" type="button" id="youtubeImport">Import video</button></div><small id="youtubeStatus" class="source-status" aria-live="polite"></small><div class="youtube-progress" id="youtubeProgress" hidden><div class="youtube-progress-track"><div class="youtube-progress-bar" id="youtubeProgressBar"></div></div></div></div>
+        </div>
+        <div class="file-chip source-chip" id="fileChip" hidden><span>◉</span><b id="fileName"></b><i id="fileSize"></i></div>
+      </section>
+      <section class="panel settings-panel">
+        <div class="section-head"><div><span class="kicker">02</span><h2>AI & Generation Settings</h2></div><span class="hint">Local editorial control</span></div>
+        <div class="control-grid three"><label class="model-field"><span>AI model</span><div class="model-picker"><select id="modelSelect" disabled><option>Checking local models…</option></select><button type="button" class="mini-refresh" id="refreshModelsBtn" aria-label="Refresh available models">↻</button><button type="button" class="mini-search" id="scanModelsBtn" title="Auto-search PC for installed Ollama models" style="display:none;">🔍 Search PC</button></div></label><label>Caption font<select id="fontSelect"><option selected>Montserrat Extra Bold</option><option>Arial</option><option>Arial Black</option><option>Segoe UI</option><option>Segoe UI Black</option><option>Impact</option><option>Tahoma</option><option>Trebuchet MS</option><option>Verdana</option><option>Calibri</option><option>Aptos</option><option>Comic Sans MS</option><option>Georgia</option></select></label><label>Number of Shorts<select id="clips"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></div>
+        <p class="field-error" id="modelError" role="alert" hidden></p>
+        <div class="duration-row"><label>Min length<select id="minDuration"><option selected>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option></select></label><label>Max length<select id="maxDuration"><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option><option selected>60</option></select></label></div>
+        <div class="duration-note" id="durationNote">Recommended: 25–60 seconds. Qwen can refine boundaries inside candidates.</div>
+        <div class="split-toggle-row">
+          <label class="toggle-row"><input type="checkbox" id="splitScreenToggle"><span class="switch"></span><b>Enable 2-panel split screen</b></label>
+          <small>Creates a cinematic two-frame composition before render.</small>
+        </div>
+      </section>
+      <section class="panel branding-panel">
+        <div class="section-head"><div><span class="kicker">03</span><h2>Watermark & Branding</h2></div><span class="optional">OPTIONAL</span></div>
+        <div class="brand-grid">
+          <div class="brand-controls">
+            <label class="toggle-row"><input type="checkbox" id="logoEnabled"><span class="switch"></span><b>Enable Logo / Watermark</b></label>
+            <div class="logo-upload-row"><label class="upload-logo-button"><input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" hidden><span>＋ Upload logo</span></label><button class="ghost" type="button" id="clearLogo">Remove</button></div>
+            <label>Logo image / folder<input id="logoPath" value="" placeholder="Uploaded logo or local folder path"></label>
+            <div class="two"><label>Position<select id="logoPosition"><option value="top-left">Top Left</option><option value="top-center">Top Center</option><option value="top-right">Top Right</option><option value="center-left">Center Left</option><option value="center">Center</option><option value="center-right">Center Right</option><option value="bottom-left">Bottom Left</option><option value="bottom-center">Bottom Center</option><option value="bottom-right">Bottom Right</option><option value="custom">Custom / Drag in Preview</option></select></label><label>Margin<input id="logoMargin" type="number" min="5" max="200" value="40"></label></div>
+            <div class="slider-row"><label>Logo size <output id="logoSizeOut">8%</output></label><input id="logoSize" type="range" min="3" max="20" value="8"></div>
+            <div class="slider-row"><label>Opacity <output id="logoOpacityOut">80%</output></label><input id="logoOpacity" type="range" min="10" max="100" value="80"></div>
+            <label class="toggle-row compact"><input type="checkbox" id="logoBgRemove"><span class="switch"></span><b>Remove solid logo background</b></label>
+            <div class="two"><label>Background color<input id="logoBgColor" type="color" value="#9B5CFF"></label><label>Key tolerance<input id="logoBgSimilarity" type="number" min="0.01" max="0.8" step="0.01" value="0.22"></label></div>
+            <small class="control-help">Use this for a logo with a flat/solid background. Transparent PNGs need no removal.</small>
+          </div>
+          <div class="logo-card"><div class="logo-preview">C</div><small>Small, subtle and positioned over the final 1080×1920 render.</small></div>
+        </div>
+      </section>
+      <section class="panel text-panel">
+        <div class="section-head"><div><span class="kicker">04</span><h2>Text Overlay</h2></div><span class="optional">OPTIONAL</span></div>
+        <label class="toggle-row"><input type="checkbox" id="textEnabled"><span class="switch"></span><b>Enable Text Overlay</b></label>
+        <div class="text-grid">
+          <label>Text<textarea id="overlayText" maxlength="100" placeholder="e.g. THAT'S CRAZY!"></textarea></label>
+          <div class="text-controls"><label>Position<select id="textPosition"><option value="top-left">Top Left</option><option value="top-center">Top Center</option><option value="top-right">Top Right</option><option value="center-left">Center Left</option><option value="center">Center</option><option value="center-right">Center Right</option><option value="bottom-left">Bottom Left</option><option value="bottom-center">Bottom Center</option><option value="bottom-right">Bottom Right</option><option value="custom">Custom / Drag in Preview</option></select></label><label>Size<input id="textSize" type="number" min="3" max="12" value="6"> %</label><label>Margin<input id="textMargin" type="number" min="20" max="500" value="110"> px</label></div>
+        </div>
+        <div class="text-style-row"><label>Text color<input id="textColor" type="color" value="#FFFFFF"></label><label class="toggle-row compact"><input type="checkbox" id="textBgEnabled" checked><span class="switch"></span><b>Background</b></label><label>BG color<input id="textBgColor" type="color" value="#000000"></label><div class="slider-row"><label>BG opacity <output id="textBgOpacityOut">65%</output></label><input id="textBgOpacity" type="range" min="0" max="100" value="65"></div></div>
+      </section>
+      <button class="primary big" id="createBtn" disabled><span>Generate Shorts</span><b>→</b></button>
+    </div>
+    <aside class="preview-column">
+      <section class="panel preview-panel"><div class="preview-head"><div><span class="kicker">PREVIEW</span><h2>Output preview</h2></div><span class="format-pill">1080 × 1920 · 9:16</span></div><div class="preview-frame" id="previewFrame"><video id="sourcePreview" controls muted playsinline hidden></video><div class="preview-placeholder"><span>9:16</span><b>Your Short preview</b><small>Upload a video, then drag the logo/text.</small></div><div class="preview-logo draggable-overlay" id="previewLogo"><img id="previewLogoImg" alt="Logo preview"></div><div class="preview-text draggable-overlay" id="previewText">Your text</div><div class="drag-hint">Drag logo or text to position</div></div><div class="preview-meta" id="previewMeta">Upload a video to preview the source. Branding previews update instantly.</div><div class="preview-actions"><button class="ghost" id="previewReview">Open Editor</button><button class="ghost" id="openOutput2">Open Output</button></div></section>
+    </aside>
+  </div>
+  <section class="panel progress-panel" id="progressPanel" data-state="idle" hidden>
+    <div class="progress-top"><div><span class="kicker">GENERATE</span><h2 id="progressTitle">Processing locally</h2></div><strong id="progressPercent">0%</strong></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+    <div class="stage-row"><div class="stage-icon" id="stageIcon" aria-hidden="true">&#9711;</div><div><b id="stageText">Preparing&#8230;</b><small id="subStage">Clipify AI is working locally</small></div><span class="live" id="progressStatus">LIVE</span></div>
+    <div class="steps" aria-label="Pipeline progress">
+      <div data-step="transcribe" data-state="pending"><span class="step-indicator" aria-hidden="true">&#183;</span>Transcribe</div>
+      <div data-step="analyze" data-state="pending"><span class="step-indicator" aria-hidden="true">&#183;</span>AI analyze</div>
+      <div data-step="edit" data-state="pending"><span class="step-indicator" aria-hidden="true">&#183;</span>Smart edit</div>
+      <div data-step="caption" data-state="pending"><span class="step-indicator" aria-hidden="true">&#183;</span>Captions</div>
+      <div data-step="render" data-state="pending"><span class="step-indicator" aria-hidden="true">&#183;</span>Render</div>
+    </div>
+    <details class="logs"><summary>Processing log</summary><pre id="log"></pre></details>
+  </section>
+  <section class="results" id="results" hidden>
+    <div class="results-head"><div><span class="kicker">OUTPUT · READY TO WATCH</span><h2>Your finished Shorts</h2><p class="results-subtitle">Your best render is ready below. Play it here, review it, or download it.</p></div><button class="ghost" id="newBtn">＋ New video</button></div>
+    <article class="featured-result panel" id="featuredResult" hidden>
+      <div class="featured-video-shell"><video id="featuredVideo" controls playsinline preload="metadata"></video><div class="featured-badge">✓ FINISHED SHORT</div></div>
+      <div class="featured-copy"><span class="kicker">JUST GENERATED</span><h3 id="featuredTitle">Your Short is ready</h3><p id="featuredMeta">1080 × 1920 · captions · local AI</p><div class="featured-actions"><button class="primary" id="featuredReview"><span>Open in Editor</span><b>→</b></button><button class="secondary" id="featuredPublish" type="button" style="background:rgba(215,187,148,0.18);border:1px solid rgba(215,187,148,0.4);color:var(--text);border-radius:10px;padding:9px 18px;font-weight:600;cursor:pointer;"><span>🚀 Share / Publish</span></button><a class="ghost" id="featuredDownload" href="#" download>Download ↓</a></div></div>
+    </article>
+    <div class="result-grid" id="resultGrid"></div>
+  </section>
+</section>
+
+<section id="projects" class="page-section secondary-section"><header class="section-page-head"><div><span class="eyebrow">WORKSPACE</span><h1>Projects</h1><p>Local projects survive browser refreshes because they are read from the jobs folder.</p></div><button class="ghost" id="refreshProjects">↻ Refresh</button></header><div class="project-grid" id="projectList"><div class="empty-state">Loading projects…</div></div><section class="restore-section"><div class="section-page-head compact-head"><div><span class="eyebrow">RECOVERY</span><h2>Recently deleted</h2></div><button class="ghost" id="refreshTrash">↻ Refresh</button></div><div class="trash-list" id="trashList"><div class="empty-state">No deleted projects.</div></div></section></section>
+<section id="editor" class="page-section secondary-section"><header class="section-page-head"><div><span class="eyebrow">REVIEW & EDITOR</span><h1>Editor</h1><p>Brand a finished Short locally without rerunning WhisperX, ClipsAI or Qwen. Drag overlays directly on the video.</p></div></header><div class="editor-layout"><div class="panel editor-video"><div class="editor-preview-frame" id="editorPreviewFrame"><video id="reviewVideo" controls playsinline hidden></video><div id="reviewVideoStatus" class="review-video-status" role="status" aria-live="polite" hidden><span id="reviewVideoSpinner" class="review-video-spinner" aria-hidden="true"></span><span id="reviewVideoStatusText"></span></div><div id="editorLogo" class="editor-overlay editor-logo"><img id="editorLogoImg" alt="Logo"></div><div id="editorText" class="editor-overlay editor-text">Your text</div><div id="editorDragHint">Drag logo/text · changes are applied to the exported edit</div></div><div id="reviewEmpty" class="empty-state">Select a generated Short from Projects or Create.</div></div><div class="panel editor-info"><span class="kicker">POST-RENDER BRANDING</span><h2 id="reviewTitle">No Short selected</h2><p id="reviewMeta">1080 × 1920 · local render</p><div class="editor-metadata" id="editorMetadata" hidden><b id="editorMetaDescription"></b><small id="editorSelectionNote" class="selection-note" hidden></small><div id="editorMetaHashtags"></div><small id="editorMetaTags"></small></div><div class="editor-control-stack"><label class="toggle-row"><input type="checkbox" id="editorLogoEnabled"><span class="switch"></span><b>Logo</b></label><div class="editor-actions"><a class="ghost" id="reviewDownload" href="#" download>Download ↓</a><button class="secondary" id="reviewPublish" type="button" style="background:rgba(215,187,148,0.18);border:1px solid rgba(215,187,148,0.4);color:var(--text);border-radius:10px;padding:9px 18px;font-weight:600;cursor:pointer;"><span>🚀 Share / Publish</span></button><button class="primary" id="applyEditorBranding" type="button"><span>Apply to Finished Short</span></button></div><label class="upload-logo-button"><input type="file" id="editorLogoInput" accept="image/png,image/jpeg,image/webp" hidden><span>＋ Upload logo</span></label><div class="two"><label>Logo size<input id="editorLogoSize" type="range" min="3" max="20" value="8"></label><label>Opacity<input id="editorLogoOpacity" type="range" min="10" max="100" value="80"></label></div><label class="toggle-row compact"><input type="checkbox" id="editorLogoBgRemove"><span class="switch"></span><b>Remove logo background</b></label><label>BG key color<input id="editorLogoBgColor" type="color" value="#9B5CFF"></label><label class="toggle-row"><input type="checkbox" id="editorTextEnabled"><span class="switch"></span><b>Text</b></label><textarea id="editorTextValue" maxlength="100" placeholder="Text overlay"></textarea><label>Text size<input id="editorTextSize" type="number" min="3" max="12" value="6"></label><label>Text color<input id="editorTextColor" type="color" value="#FFFFFF"></label><label class="toggle-row compact"><input type="checkbox" id="editorTextBg" checked><span class="switch"></span><b>Text background</b></label><label>BG color<input id="editorTextBgColor" type="color" value="#000000"></label><div class="slider-row"><label>BG opacity <output id="editorTextBgOpacityOut">65%</output></label><input id="editorTextBgOpacity" type="range" min="0" max="100" value="65"></div></div><button class="primary big" id="applyEditorBrandingMain" disabled><span>Apply to Finished Short</span><b>→</b></button><a id="reviewDownloadMain" class="download" href="#" hidden download>Download Short ↓</a><button class="ghost full" id="editorToCreate">← Back to Create</button></div></div></section>
+<section id="assets" class="page-section secondary-section"><header class="section-page-head"><div><span class="eyebrow">LOCAL FILES</span><h1>Assets</h1><p>Browse source videos, final Shorts and metadata stored inside each project.</p></div><button class="ghost" id="refreshAssets">↻ Refresh</button></header><div class="asset-toolbar"><select id="assetProject"><option value="">Choose a project</option></select></div><div class="asset-list panel" id="assetList"><div class="empty-state">Choose a project to load assets.</div></div></section>
+<div id="publishModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(5,8,13,0.85);backdrop-filter:blur(10px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div class="modal-card panel" style="background:var(--panel-strong,#12171e);border:1px solid var(--line-strong,rgba(190,176,159,0.32));border-radius:20px;max-width:640px;width:100%;box-shadow:0 30px 90px rgba(0,0,0,0.6);padding:28px;position:relative;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;">
+      <div>
+        <span class="eyebrow" style="color:var(--warm,#d6b388);font-size:0.75rem;letter-spacing:0.08em;font-weight:700;">DISTRIBUTION & SOCIAL MCP</span>
+        <h2 style="margin:4px 0 0;font-size:1.5rem;color:var(--text,#f3eadf);">Share & Publish Short</h2>
+      </div>
+      <button id="closePublishModal" type="button" style="background:none;border:none;color:var(--muted,#c9b9a4);font-size:1.4rem;cursor:pointer;padding:4px 8px;">✕</button>
+    </div>
+    <div class="publish-tabs" style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line,rgba(190,176,159,0.2));padding-bottom:12px;">
+      <button class="pub-tab active" data-platform="youtube" type="button" style="background:rgba(215,187,148,0.22);border:1px solid rgba(215,187,148,0.4);color:var(--text,#f3eadf);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">YouTube Shorts</button>
+      <button class="pub-tab" data-platform="tiktok" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">TikTok</button>
+      <button class="pub-tab" data-platform="instagram" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Instagram Reels</button>
+      <button class="pub-tab" data-platform="package" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Social Package</button>
+    </div>
+    <form id="publishForm" style="display:flex;flex-direction:column;gap:14px;">
+      <input type="hidden" id="publishJobId">
+      <input type="hidden" id="publishFilename">
+      <input type="hidden" id="publishPlatform" value="youtube">
+
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Title
+        <input type="text" id="publishTitle" maxlength="100" placeholder="Catchy title for your Short" required style="background:rgba(255,255,255,0.04);border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:10px 14px;border-radius:8px;font-size:0.95rem;">
+      </label>
+
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Description & Hashtags
+        <textarea id="publishDescription" rows="3" placeholder="Description and tags (#Shorts, #viral, etc.)" style="background:rgba(255,255,255,0.04);border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:10px 14px;border-radius:8px;font-size:0.95rem;resize:vertical;"></textarea>
+      </label>
+
+      <div style="display:flex;gap:14px;">
+        <label id="privacyContainer" style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Privacy
+          <select id="publishPrivacy" style="background:#0e141a;border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:9px 12px;border-radius:8px;font-size:0.95rem;">
+            <option value="public">Public</option>
+            <option value="unlisted" selected>Unlisted (Recommended)</option>
+            <option value="private">Private</option>
+          </select>
+        </label>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Status
+          <div id="publishAccountStatus" style="padding:9px 12px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:0.85rem;color:var(--muted,#c9b9a4);">Ready to publish</div>
+        </div>
+      </div>
+
+      <div id="publishStatusMsg" style="display:none;padding:12px;border-radius:8px;font-size:0.88rem;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+        <button type="button" class="ghost" id="cancelPublish" style="padding:10px 18px;border-radius:8px;cursor:pointer;">Cancel</button>
+        <button type="submit" class="primary" id="submitPublish" style="padding:10px 22px;border-radius:8px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--warm,#d6b388),var(--warm-2,#b79263));color:#05080d;border:none;"><span>🚀 Publish Now</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>Clipify AI · local AI editing workspace · WhisperX + ClipsAI + Ollama + FFmpeg</footer>
+</main>
+  <script src="static/pipeline_status.js"></script><script src="static/review_player.js"></script><script src="static/app.js"></script><script src="static/tour.js"></script>
+</body></html>

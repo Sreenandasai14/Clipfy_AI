@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipify AI · Narrate</title><link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png', v='20261018-3') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='4.0.11.2') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='narrate.css', v='20260921-3') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='narrate-polish.css', v='20260922-1') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='brand.css', v='20261018-3') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='tour.css', v='4.0.11') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='cache_manager.css', v='4.0.9') }}">
+</head>
+<body>
+<aside class="sidebar narrate-sidebar">
+<div class="narrate-brand"><img class="narrate-brand-mark" src="{{ url_for('static', filename='icon.png', v='20261018-3') }}" alt="" aria-hidden="true"><div><b>Clipify AI</b><small>SHORT STUDIO</small></div></div>
+<a class="sidebar-github" href="https://github.com/sherlock-dev-ai" target="_blank" rel="noopener noreferrer"><span>↗</span> GitHub</a>
+<nav>
+  <a href="/" id="navCreateLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75 18.25 12 12 20.25 5.75 12 12 3.75Zm0 3.5L8.25 12 12 15.75 15.75 12 12 7.25Z"/></svg>
+    <span>Create</span>
+  </a>
+  <a class="active" href="/narrate" id="navNarrateLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5Zm-2.5 5a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 1-5 0V8ZM4 11h2a6 6 0 0 0 12 0h2a8 8 0 0 1-7 7.94V21h-2v-2.06A8 8 0 0 1 4 11Z"/></svg>
+    <span>Narrate</span>
+  </a>
+  <a href="/live" class="live-nav" id="navLiveLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0M16.24 7.76a6 6 0 0 0-8.48 0M4.93 19.07a10 10 0 0 0 14.14 0M7.76 16.24a6 6 0 0 0 8.48 0"/></svg>
+    <span>Live Studio</span>
+  </a>
+  <a href="/#projects" id="navProjectsLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Zm2.5-.5a.5.5 0 0 0-.5.5v9c0 .28.22.5.5.5h11a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-11Zm2 2.5h7v2h-7v-2Zm0 4h7v2h-7v-2Z"/></svg>
+    <span>Projects</span>
+  </a>
+  <a href="/#editor" id="navEditorLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5 14.5 8l2.5 2.5L8.5 19H6v-2.5Zm9.7-10.8 2.1 2.1a1 1 0 0 1 0 1.4l-1.1 1.1-3.5-3.5 1.1-1.1a1 1 0 0 1 1.4 0Z"/></svg>
+    <span>Editor</span>
+  </a>
+
+  <div class="sidebar-nav-divider"></div>
+
+  <a href="/#beta" id="navBetaLink">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+    <span>Beta Features</span> <span class="nav-beta-tag">BETA</span>
+  </a>
+  <a href="/#models" id="navModelsLink" class="models-nav-link" title="Open AI Models & Engine Hub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5 2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5Z"/></svg>
+    <span>Models</span>
+  </a>
+  <a href="/#update" id="navUpdateLink" title="Check GitHub for software updates">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+    <span>Update</span> <span class="nav-ver-tag" id="navVersionTag">v4.0.11</span>
+  </a>
+  <a href="#cache" id="navClearCacheLink" title="Clear transcription cache & imported YouTube videos">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>
+    </svg>
+    <span>Clear Cache</span>
+    <span class="nav-cache-pill" style="display:none;"></span>
+  </a>
+  <a href="#guide" id="navGuideLink" title="Interactive Guided Tour of Narration Features">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+    <span>App Guide</span>
+  </a>
+  <a href="#support" id="navSupportLink" class="nav-support-link" title="Support Clipify AI — Star & Follow on GitHub">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <span>Support Us</span>
+    <span class="nav-star-pill">★ Star</span>
+  </a>
+</nav>
+
+<div class="side-spacer" style="flex:1;"></div>
+
+<div class="sidebar-creature-card" id="sidebarCreatureCard" role="button" tabindex="0" title="Click creature to play Forest Runner!" style="margin: auto 0 0;">
+  <svg class="sidebar-creature-mascot" viewBox="0 0 120 68" aria-hidden="true">
+        <defs>
+          <linearGradient id="supportPoleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#965c22" />
+            <stop offset="45%" stop-color="#dfa562" />
+            <stop offset="100%" stop-color="#7a4614" />
+          </linearGradient>
+          <linearGradient id="placardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#f1f5f9" />
+          </linearGradient>
+          <radialGradient id="bellyGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,226,140,0.45)" />
+            <stop offset="100%" stop-color="rgba(255,226,140,0)" />
+          </radialGradient>
+          <radialGradient id="centerBackGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(110,165,120,0.18)" />
+            <stop offset="100%" stop-color="rgba(110,165,120,0)" />
+          </radialGradient>
+          <filter id="boardShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.6" />
+          </filter>
+        </defs>
+
+        <!-- Center Ambient Backlight -->
+        <ellipse cx="60" cy="38" rx="26" ry="20" fill="url(#centerBackGlow)" />
+
+        <!-- Pavement / Ground Floor (Horizontal bottom bar matching reference) -->
+        <rect x="0" y="58" width="120" height="10" fill="#152019" />
+        <line x1="0" y1="58" x2="120" y2="58" stroke="#2a3f32" stroke-width="1.2" />
+        <line x1="0" y1="62" x2="120" y2="62" stroke="#101813" stroke-width="0.8" />
+
+        <!-- Dense Grass Blades along the ledge -->
+        <path d="M2 58 Q1 52 0 50 M4 58 Q5 53 7 51 M8 58 Q7 51 6 49 M11 58 Q13 52 15 50 M16 58 Q15 53 14 51 M20 58 Q22 52 24 50 M26 58 Q25 52 24 50 M29 58 Q31 53 33 51 M35 58 Q34 52 33 50 M38 58 Q40 52 42 50 M44 58 Q43 53 42 51 M48 58 Q49 52 51 50"
+          fill="none" stroke="#486d52" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M3 58 Q4 54 6 52 M9 58 Q10 54 12 52 M17 58 Q18 54 20 52 M25 58 Q24 54 23 52 M32 58 Q33 54 35 52 M41 58 Q40 54 39 52 M47 58 Q48 54 50 52"
+          fill="none" stroke="#689472" stroke-width="1" stroke-linecap="round" />
+
+        <path d="M72 58 Q73 52 75 50 M76 58 Q75 53 74 51 M80 58 Q82 52 84 50 M85 58 Q84 52 83 50 M88 58 Q90 53 92 51 M94 58 Q93 52 92 50 M97 58 Q99 52 101 50 M103 58 Q102 53 101 51 M106 58 Q108 52 110 50 M112 58 Q111 52 110 50 M115 58 Q117 53 119 51 M118 58 Q117 52 116 50"
+          fill="none" stroke="#486d52" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M74 58 Q75 54 77 52 M82 58 Q83 54 85 52 M90 58 Q89 54 88 52 M96 58 Q97 54 99 52 M104 58 Q105 54 107 52 M111 58 Q110 54 109 52 M117 58 Q118 54 120 52"
+          fill="none" stroke="#689472" stroke-width="1" stroke-linecap="round" />
+
+        <!-- Center grass tufts behind/around feet -->
+        <path d="M53 58 Q52 54 51 52 M55 58 Q56 53 58 51 M65 58 Q64 53 63 51 M67 58 Q68 54 70 52"
+          fill="none" stroke="#486d52" stroke-width="1.1" stroke-linecap="round" />
+
+        <!-- Left Tree (Lush Round Canopy Deciduous Tree matching reference) -->
+        <g class="forest-tree tree-left">
+          <path d="M18 58 L18 36 Q18 29 13 25 M18 33 Q19 26 23 21" fill="none" stroke="#36291e" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M18 58 L18 37" fill="none" stroke="#4d3b2c" stroke-width="1.8" stroke-linecap="round" />
+          <ellipse cx="14" cy="40" rx="13" ry="10" fill="#2d4934" />
+          <ellipse cx="25" cy="41" rx="12" ry="9" fill="#35563e" />
+          <ellipse cx="11" cy="30" rx="12" ry="10" fill="#3a6045" />
+          <ellipse cx="25" cy="30" rx="12" ry="9.5" fill="#436c4e" />
+          <ellipse cx="17" cy="22" rx="14" ry="11" fill="#4b7757" />
+          <ellipse cx="14" cy="16" rx="9" ry="7" fill="#588764" />
+          <ellipse cx="21" cy="18" rx="8" ry="6.5" fill="#62946f" />
+          <ellipse cx="15" cy="14" rx="4" ry="2.2" fill="#78ab85" opacity="0.65" />
+          <ellipse cx="23" cy="27" rx="3.5" ry="2" fill="#78ab85" opacity="0.5" />
+        </g>
+
+        <!-- Right Tree (Lush Round Canopy Deciduous Tree matching reference) -->
+        <g class="forest-tree tree-right">
+          <path d="M102 58 L102 36 Q102 29 107 25 M102 33 Q101 26 97 21" fill="none" stroke="#36291e" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M102 58 L102 37" fill="none" stroke="#4d3b2c" stroke-width="1.8" stroke-linecap="round" />
+          <ellipse cx="106" cy="40" rx="13" ry="10" fill="#2d4934" />
+          <ellipse cx="95" cy="41" rx="12" ry="9" fill="#35563e" />
+          <ellipse cx="109" cy="30" rx="12" ry="10" fill="#3a6045" />
+          <ellipse cx="95" cy="30" rx="12" ry="9.5" fill="#436c4e" />
+          <ellipse cx="103" cy="22" rx="14" ry="11" fill="#4b7757" />
+          <ellipse cx="106" cy="16" rx="9" ry="7" fill="#588764" />
+          <ellipse cx="99" cy="18" rx="8" ry="6.5" fill="#62946f" />
+          <ellipse cx="105" cy="14" rx="4" ry="2.2" fill="#78ab85" opacity="0.65" />
+          <ellipse cx="97" cy="27" rx="3.5" ry="2" fill="#78ab85" opacity="0.5" />
+        </g>
+
+        <!-- Floating leaves in the breeze -->
+        <g class="floating-leaves">
+          <ellipse cx="37" cy="38" rx="3.2" ry="1.6" transform="rotate(-18 37 38)" fill="#5ba668" opacity="0.85" />
+          <ellipse cx="44" cy="47" rx="2.4" ry="1.3" transform="rotate(25 44 47)" fill="#4d8c58" opacity="0.75" />
+          <ellipse cx="32" cy="26" rx="2.8" ry="1.4" transform="rotate(35 32 26)" fill="#68bf77" opacity="0.8" />
+          <ellipse cx="83" cy="38" rx="3.2" ry="1.6" transform="rotate(20 83 38)" fill="#5ba668" opacity="0.85" />
+          <ellipse cx="76" cy="47" rx="2.4" ry="1.3" transform="rotate(-25 76 47)" fill="#4d8c58" opacity="0.75" />
+          <ellipse cx="88" cy="26" rx="2.8" ry="1.4" transform="rotate(-35 88 26)" fill="#68bf77" opacity="0.8" />
+        </g>
+
+        <!-- Center Monster (EXACT sprite from Image 2 / forest_game.js) -->
+        <g class="creature-runner-sprite" id="centerMonster">
+          <!-- Ground Shadow directly under feet (Feet firmly on the ground) -->
+          <ellipse cx="60" cy="58" rx="14" ry="2.6" fill="rgba(8,14,10,0.6)" />
+
+          <!-- Legs & Feet planted firmly on the ground -->
+          <path d="M57 48 L57 56.5 L61 56.5" fill="none" stroke="#d7d4bb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M63 48 L63 56.5 L67 56.5" fill="none" stroke="#d7d4bb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Side Rounded Wings / Ears (translucent sage) -->
+          <ellipse cx="50" cy="32" rx="4.8" ry="7.5" transform="rotate(-25 50 32)" fill="rgba(195,216,192,0.65)" stroke="#b9ccb1" stroke-width="1.1" />
+          <ellipse cx="70" cy="32" rx="4.8" ry="7.5" transform="rotate(25 70 32)" fill="rgba(195,216,192,0.65)" stroke="#b9ccb1" stroke-width="1.1" />
+
+          <!-- Antennae sticking out of head -->
+          <path d="M57 26 Q54 18 51 16" fill="none" stroke="#bdcdb6" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M63 26 Q66 18 69 16" fill="none" stroke="#bdcdb6" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Head cap -->
+          <ellipse cx="60" cy="27" rx="9" ry="8" fill="#7d9c78" />
+
+          <!-- Main Body Oval -->
+          <ellipse cx="60" cy="37" rx="11" ry="14" fill="#49664c" stroke="#b9ccb1" stroke-width="1.5" />
+
+          <!-- Inner mouth/face contour (from image 2) -->
+          <ellipse cx="60" cy="38" rx="8.5" ry="11.5" fill="#3b543e" />
+
+          <!-- Glowing Belly -->
+          <circle cx="60" cy="43" r="10" fill="url(#bellyGlow)" />
+          <ellipse cx="60" cy="43" rx="6.5" ry="5.2" fill="#e8bf78" />
+          <ellipse cx="60" cy="42" rx="4.5" ry="3.2" fill="#f5d697" />
+
+          <!-- Two White Dot Eyes -->
+          <circle cx="56.5" cy="30" r="1.6" fill="#f5eedc" />
+          <circle cx="63.5" cy="30" r="1.6" fill="#f5eedc" />
+        </g>
+
+        <!-- Raised Arm & "need help?" Signboard held over head -->
+        <a href="https://ig.me/j/AQj1lYCWh_iV_S7J/" target="_blank" rel="noopener noreferrer"
+          class="creature-support-board-link" id="creatureSupportLink"
+          title="Need help? Click to chat with support on Instagram!"
+          aria-label="Need help? Open support chat on Instagram">
+          <g class="support-board-group" filter="url(#boardShadow)">
+            <!-- Main Vertical Wooden Pole -->
+            <rect x="69.5" y="2.5" width="2.6" height="23" rx="1.1" fill="url(#supportPoleGrad)" stroke="#59340e" stroke-width="0.6" />
+            <!-- Pole top nub sticking past placard -->
+            <rect x="69.5" y="0.8" width="2.6" height="2.4" rx="0.6" fill="#dfa562" stroke="#59340e" stroke-width="0.5" />
+            
+            <!-- Raised Placard Board -->
+            <rect x="33" y="2.5" width="54" height="15.5" rx="3.4" fill="url(#placardGrad)" stroke="#1e293b" stroke-width="1.2" />
+            <!-- Inner Stitch Border -->
+            <rect x="34.8" y="4.1" width="50.4" height="12.3" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.6" stroke-opacity="0.85" />
+            
+            <!-- Written "need help?" text -->
+            <text x="60" y="13.2" text-anchor="middle"
+              font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif"
+              font-size="7.6" font-weight="900" fill="#0f172a" letter-spacing="0.2">need help?</text>
+
+            <!-- Right Arm Reaching Up from Body Holding the Pole -->
+            <path d="M68 37 Q72 31 71 23" fill="none" stroke="#49664c" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Creature Paw Clutching the Pole -->
+            <ellipse cx="71" cy="22.5" rx="3.2" ry="2.6" fill="#7d9c78" stroke="#b9ccb1" stroke-width="0.9" />
+            <!-- Paw Digits wrapping around pole -->
+            <circle cx="69.8" cy="22" r="0.75" fill="#d0dcc9" />
+            <circle cx="71" cy="22" r="0.75" fill="#d0dcc9" />
+            <circle cx="72.2" cy="22" r="0.75" fill="#d0dcc9" />
+          </g>
+        </a>
+      </svg>
+</div>
+</aside>
+<div class="narrate-shell">
+<header class="narrate-top"><a class="back-link" href="/">← Clipify AI</a><div><span class="eyebrow">CLIPIFY AI / NARRATE</span><h1>Script to Short.</h1></div><span class="local-badge">● LOCAL VOICE ENGINE</span></header>
+<main class="narrate-grid">
+<section class="narrate-main">
+<div class="length-control"><label for="targetDuration">Target video length <output id="targetDurationValue">30 seconds minimum</output></label><input id="targetDuration" type="range" min="30" max="60" step="1" value="30"></div>
+<div class="panel script-panel"><div class="panel-head"><div><span class="kicker">01 · SCRIPT</span><h2>Write the moment.</h2></div><div class="counts"><span id="wordCount">0 words</span><span id="charCount">0 chars</span></div></div><textarea id="scriptInput" placeholder="Paste your story, fact, hook, or narration script here..."></textarea><div class="script-generator"><label for="scriptPrompt">AI prompt</label><input id="scriptPrompt" type="text" placeholder="Describe the script you want, for example: funny 15s gaming joke"><label for="scriptModel">Model</label><div class="model-picker-narrate"><select id="scriptModel"><option value="">Auto-select installed model</option></select><button type="button" class="mini-search" id="scanNarrateModelsBtn" title="Auto-search PC for installed Ollama models" style="display:none;">🔍 Search PC</button></div></div><div class="script-footer"><span id="durationEstimate">Estimated narration · 00:00</span><div class="script-actions"><button class="quiet" id="clearScript">Clear</button><button class="quiet" id="randomScript">Random</button><button class="accent-outline" id="generateScript">Generate with AI</button><button class="accent-outline" id="improveScript">Improve with AI</button></div></div><small id="scriptSourceStatus" class="script-source-status" role="status" aria-live="polite" hidden></small><div class="improve-box" id="improveBox" hidden><div><b>AI improved script</b><p id="improvedScript"></p></div><div><button class="quiet" id="useOriginal">Use original</button><button class="accent" id="useImproved">Use improved</button></div></div></div>
+<div class="panel voice-panel"><div class="panel-head"><div><span class="kicker">02 · VOICE</span><h2>Choose a voice.</h2></div><input class="search" id="voiceSearch" placeholder="Search installed voices..."></div><div class="voice-filters" id="voiceFilters"></div><div class="voice-grid" id="voiceGrid"><div class="loading">Discovering installed Windows voices...</div></div><div class="voice-settings"><label>Speed<select id="voiceSpeed"><option value="-2">Slower</option><option value="0" selected>Natural</option><option value="2">Faster</option></select></label><span id="selectedVoice">No voice selected</span></div></div>
+<div class="panel clip-panel"><div class="panel-head"><div><span class="kicker">03 · BACKGROUND</span><h2>Pick the atmosphere.</h2></div><input class="search" id="clipSearch" placeholder="Search clips..."></div><div class="clip-source"><code id="clipFolder" title="Folder the clips are read from">—</code><button type="button" id="useDefaultClipFolder" class="clip-source-btn" hidden>Use default</button><button type="button" id="chooseClipFolder" class="clip-source-btn">Change folder</button><button type="button" id="btnDownloadExtra" class="clip-source-btn download-extra-btn" title="Download 62 additional vertical background videos">⬇ Download Additional Videos (62)</button></div><input id="clipFolderInput" type="text" hidden placeholder="Paste the full path to your clips folder"><div class="extra-download-panel" id="extraDownloadPanel" hidden><div class="extra-download-info"><span class="extra-download-title" id="extraDownloadTitle">Downloading additional background videos...</span><span class="extra-download-stats" id="extraDownloadStats">0 / 62</span></div><div class="extra-download-track"><div class="extra-download-bar" id="extraDownloadBar"></div></div></div><div class="clip-grid" id="clipGrid"><div class="loading">Scanning narrate clips...</div></div><label class="upload-custom">＋ Upload custom gameplay<input id="customVideo" type="file" accept="video/*" hidden></label></div>
+<div class="panel style-panel"><div class="panel-head"><div><span class="kicker">04 · CAPTIONS</span><h2>Choose a caption mode.</h2></div></div><div class="preset-grid" id="presetGrid"><button class="preset active" data-preset="sync-yellow">Sync yellow <small>Active word follows audio</small></button><button class="preset" data-preset="selective-yellow">White + yellow <small>Selected words stay highlighted</small></button><button class="preset" data-preset="color-words">Color words <small>Yellow, red and green</small></button></div></div>
+<div class="caption-size"><label for="captionSize">Caption size <output id="captionSizeValue">96 px</output></label><input id="captionSize" type="range" min="64" max="120" step="1" value="96"></div>
+<button class="generate-button" id="generateNarrate" disabled><span>Generate narrated Short</span><b>↗</b></button>
+<div class="panel progress-panel" id="narrateProgress" hidden><div class="progress-line"><b id="narrateStage">Preparing...</b><strong id="narratePercent">0%</strong></div><div class="progress-track"><i id="narrateBar"></i></div><small id="narrateDetail">Local rendering</small></div>
+</section>
+<aside class="narrate-side"><div class="panel preview-panel"><div class="panel-head"><div><span class="kicker">LIVE OUTPUT</span><h2>Final preview</h2></div><span class="format">9:16</span></div><div class="preview-frame"><video id="narratePreview" controls playsinline></video></div><div class="timeline"><div><span>VOICE</span><i id="voiceTrack"></i></div><div><span>VIDEO</span><i id="videoTrack"></i></div><div><span>CAPTIONS</span><i id="captionTrack"></i></div></div><div class="result-info" id="resultInfo" hidden><span class="kicker">READY TO DOWNLOAD</span><h3 id="resultTitle">Your Narrated Short</h3><p id="resultMeta"></p><span class="audio-label">Narration audio</span><audio id="narrateAudio" controls></audio><a class="download" id="narrateDownload" download>Download MP4 ↓</a><button class="secondary" id="narratePublish" type="button" style="background:rgba(215,187,148,0.18);border:1px solid rgba(215,187,148,0.4);color:var(--text);border-radius:10px;padding:9px 18px;font-weight:600;cursor:pointer;margin-top:8px;width:100%;"><span>🚀 Share / Publish</span></button></div></div><div class="panel library-note"><span class="kicker">CLIP LIBRARY</span><b id="libraryPaths">Loading folders...</b><small>Videos in any listed folder appear automatically. Add custom gameplay without moving files.</small></div></aside>
+</main></div>
+<section class="narrate-history" aria-labelledby="historyTitle"><div class="history-head"><div><span class="kicker">ARCHIVE</span><h2 id="historyTitle">Narration history</h2></div><button class="quiet" id="refreshHistory" type="button">Refresh</button></div><div class="history-grid" id="narrateHistory"><div class="loading">Loading your narrated shorts...</div></div></section>
+
+<div id="publishModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(5,8,13,0.85);backdrop-filter:blur(10px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div class="modal-card panel" style="background:var(--panel-strong,#12171e);border:1px solid var(--line-strong,rgba(190,176,159,0.32));border-radius:20px;max-width:640px;width:100%;box-shadow:0 30px 90px rgba(0,0,0,0.6);padding:28px;position:relative;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;">
+      <div>
+        <span class="eyebrow" style="color:var(--warm,#d6b388);font-size:0.75rem;letter-spacing:0.08em;font-weight:700;">DISTRIBUTION & SOCIAL MCP</span>
+        <h2 style="margin:4px 0 0;font-size:1.5rem;color:var(--text,#f3eadf);">Share & Publish Short</h2>
+      </div>
+      <button id="closePublishModal" type="button" style="background:none;border:none;color:var(--muted,#c9b9a4);font-size:1.4rem;cursor:pointer;padding:4px 8px;">✕</button>
+    </div>
+    <div class="publish-tabs" style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line,rgba(190,176,159,0.2));padding-bottom:12px;">
+      <button class="pub-tab active" data-platform="youtube" type="button" style="background:rgba(215,187,148,0.22);border:1px solid rgba(215,187,148,0.4);color:var(--text,#f3eadf);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">YouTube Shorts</button>
+      <button class="pub-tab" data-platform="tiktok" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">TikTok</button>
+      <button class="pub-tab" data-platform="instagram" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Instagram Reels</button>
+      <button class="pub-tab" data-platform="package" type="button" style="background:transparent;border:1px solid transparent;color:var(--muted,#c9b9a4);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Social Package</button>
+    </div>
+    <form id="publishForm" style="display:flex;flex-direction:column;gap:14px;">
+      <input type="hidden" id="publishJobId">
+      <input type="hidden" id="publishFilename">
+      <input type="hidden" id="publishPlatform" value="youtube">
+
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Title
+        <input type="text" id="publishTitle" maxlength="100" placeholder="Catchy title for your Short" required style="background:rgba(255,255,255,0.04);border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:10px 14px;border-radius:8px;font-size:0.95rem;">
+      </label>
+
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Description & Hashtags
+        <textarea id="publishDescription" rows="3" placeholder="Description and tags (#Shorts, #viral, etc.)" style="background:rgba(255,255,255,0.04);border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:10px 14px;border-radius:8px;font-size:0.95rem;resize:vertical;"></textarea>
+      </label>
+
+      <div style="display:flex;gap:14px;">
+        <label id="privacyContainer" style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Privacy
+          <select id="publishPrivacy" style="background:#0e141a;border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--text,#f3eadf);padding:9px 12px;border-radius:8px;font-size:0.95rem;">
+            <option value="public">Public</option>
+            <option value="unlisted" selected>Unlisted (Recommended)</option>
+            <option value="private">Private</option>
+          </select>
+        </label>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--muted,#c9b9a4);">Status
+          <div id="publishStatus" style="background:#0e141a;border:1px solid var(--line,rgba(190,176,159,0.2));color:var(--muted,#c9b9a4);padding:9px 12px;border-radius:8px;font-size:0.95rem;">Ready to publish</div>
+        </div>
+      </div>
+
+      <div id="publishStatusMsg" style="display:none;padding:10px 14px;border-radius:8px;font-size:0.88rem;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+        <button id="cancelPublish" type="button" class="ghost" style="padding:9px 16px;cursor:pointer;">Cancel</button>
+        <button id="submitPublish" type="submit" class="primary" style="padding:9px 20px;cursor:pointer;font-weight:600;"><span>🚀 Publish Now</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Mini Game Modal Popup -->
+<div id="miniGameModal" class="mini-game-modal-overlay" hidden>
+  <div class="mini-game-modal-content" role="dialog" aria-modal="true" aria-labelledby="miniGameTitle">
+    <div class="mini-game-header">
+      <div class="mini-game-title-group">
+        <span class="mini-game-icon">🌲</span>
+        <div>
+          <h3 id="miniGameTitle">Clipify Forest Runner</h3>
+          <span class="mini-game-sub">Jump over woodland hazards · Spacebar or Up Arrow</span>
+        </div>
+      </div>
+      <div class="mini-game-hud">
+        <span class="hud-item"><small>SCORE</small> <b id="game-score-vis">0</b></span>
+        <span class="hud-item best"><small>BEST</small> <b id="game-best-vis">0</b></span>
+      </div>
+      <button type="button" class="mini-game-close-btn" id="btnCloseMiniGame" aria-label="Close Mini Game">✕</button>
+    </div>
+    <div class="mini-game-canvas-wrap">
+      <canvas id="sidebar-forest-game" width="880" height="270" tabindex="0" aria-label="Forest runner. Press Space or Up arrow to jump."></canvas>
+      <span id="game-score" class="sr-only" style="display:none;" aria-hidden="true">0</span>
+      <span id="game-best" class="sr-only" style="display:none;" aria-hidden="true">0</span>
+      <span id="game-state" class="sr-only" style="display:none;" aria-hidden="true">ready</span>
+    </div>
+    <div class="mini-game-footer">
+      <div class="mini-game-controls-hint">
+        <kbd>Space</kbd> or <kbd>↑</kbd> Jump &nbsp;•&nbsp; <kbd>P</kbd> Pause &nbsp;•&nbsp; <kbd>R</kbd> Restart &nbsp;•&nbsp; Click / Tap screen to jump
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="mini-game-btn" id="btnRestartGame">Restart Run</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- App-Themed Update Modal Popup -->
+<div id="updateModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(5,8,13,0.85);backdrop-filter:blur(10px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div class="modal-card panel update-modal-card" style="background:var(--panel-strong,#12171e);border:1px solid rgba(255,255,255,0.15);border-radius:20px;max-width:520px;width:100%;box-shadow:0 30px 90px rgba(0,0,0,0.6);padding:26px;position:relative;">
+    <button type="button" class="modal-close-btn" id="closeUpdateModal" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;line-height:1;" aria-label="Close">&times;</button>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+      <div style="width:42px;height:42px;border-radius:12px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);display:flex;align-items:center;justify-content:center;color:#4ade80;flex-shrink:0;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+      </div>
+      <div>
+        <h3 id="updateModalTitle" style="margin:0;font-size:16px;font-weight:700;color:#f8fafc;">Clipify AI Updates</h3>
+        <p id="updateModalSubtitle" style="margin:2px 0 0;font-size:12px;color:#94a3b8;">Fast In-Place Updater (No installer required)</p>
+      </div>
+    </div>
+    <div id="updateModalContent" style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px;margin-bottom:20px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+      Checking GitHub for the latest release…
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <a id="btnViewRelease" href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases" target="_blank" rel="noopener" class="quiet-btn" style="padding:9px 15px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#94a3b8;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;">View on GitHub</a>
+      <button type="button" id="btnExecuteUpdate" class="accent-btn" style="padding:9px 20px;border-radius:10px;border:none;background:#22c55e;color:#052e16;font-size:12px;font-weight:700;cursor:pointer;">Update Now</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='forest_game.js', v='4.0.6') }}"></script>
+<script src="{{ url_for('static', filename='updater.js', v='4.0.6') }}"></script>
+<script src="{{ url_for('static', filename='tour.js', v='4.0.11') }}"></script>
+<script src="{{ url_for('static', filename='narrate.js', v='20261113-1') }}"></script>
+<script src="{{ url_for('static', filename='cache_manager.js', v='4.0.9') }}"></script>
+<script src="{{ url_for('static', filename='clippy.js', v='4.0.11.2') }}"></script>
+</body></html>

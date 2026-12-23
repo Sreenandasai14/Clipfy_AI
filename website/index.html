@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipify AI - Free & Open-Source AI Video Clipper & Shorts Studio (v6.0.15)</title>
+    <meta name="description"
+        content="Turn long videos & livestreams into viral 9:16 vertical shorts locally with AI highlight ranking, animated captions, Clippy AI assistant, Live Studio OBS clipping, and faceless narration. 100% free and private.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-ambient"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <img src="img/icon.png" alt="Clipify AI Logo" class="brand-logo">
+                <span class="brand-name">Clipify <span class="gradient-accent">AI</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#why-best">Whys Clipify the best?</a>
+                <a href="#comparison">Compare Paid</a>
+                <a href="#live-studio">Live Studio</a>
+                <a href="#clippy-ai">Clippy AI</a>
+                <a href="#screenshots">Studio Tour</a>
+                <a href="#setup" class="nav-cta"><i class="fas fa-download"></i> Get v6.0.15</a>
+                <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE" target="_blank"
+                    rel="noopener noreferrer" class="github-btn" title="GitHub Repository"><i class="fab fa-github"></i> Star</a>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="version-pill">
+                <span class="pill-dot"></span>
+                <span class="pill-text"><strong>Clipify AI v6.0.23 is Live</strong> · Windows x64 & Android APK · 100% Free & Open Source</span>
+            </div>
+            <h1 class="hero-title">
+                Turn Long Videos & Streams Into <br>
+                <span class="gradient-text">Viral 9:16 Shorts with Local AI</span>
+            </h1>
+            <p class="hero-description">
+                The private desktop alternative to OpusClip, Munch & Submagic. Highlight ranking via Ollama/Qwen, OBS livestream clipping, smart single & dual-speaker split screens, animated word-by-word captions, and neural voiceovers—completely on your machine with zero subscriptions.
+            </p>
+
+            <div class="hero-cta-wrapper">
+                <div class="cta-actions">
+                    <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/Clipify.AI.Setup.6.0.23.exe"
+                        class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        <span>Download for Windows (v6.0.23)</span>
+                    </a>
+                    <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/Clipify.AI.v6.0.16.apk"
+                        class="btn btn-secondary">
+                        <i class="fab fa-android"></i>
+                        <span>Android APK (6.0.16)</span>
+                    </a>
+                    <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/update-v6.0.23.zip"
+                        class="btn btn-secondary">
+                        <i class="fas fa-bolt"></i>
+                        <span>Fast Hot-Patch ZIP</span>
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <span><i class="fab fa-windows"></i> Windows 10/11 (64-bit)</span>
+                    <span><i class="fab fa-android"></i> Android 8.0+ APK</span>
+                    <span><i class="fas fa-lock"></i> 100% Private & Local</span>
+                    <span><i class="fas fa-ban"></i> Zero Watermarks</span>
+                    <span><i class="fas fa-infinity"></i> No Video Length Limits</span>
+                </div>
+            </div>
+
+            <div class="hero-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$0 / mo</div>
+                    <div class="stat-label">Save $600–$1,400/yr vs SaaS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100% Local</div>
+                    <div class="stat-label">Zero Cloud Queues or Uploads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">OBS / RTMP</div>
+                    <div class="stat-label">Real-Time Live Clipper</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Lanczos Ultra</div>
+                    <div class="stat-label">Anti-Burst Upscaling</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Core Features Section Requested: Whys Clipify the best? -->
+    <section id="why-best" class="section features">
+        <div class="container">
+            <div class="section-badge">UNRIVALED POWER</div>
+            <h2 class="section-heading">🏆 Whys Clipify the best?</h2>
+            <p class="section-subheading">Built to liberate creators from monthly subscription traps, cloud queues, and restrictive video limits.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card highlight-card">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <h3>1. 100% Free Forever ($0/Month)</h3>
+                    <p>Stop paying $19 to $119/mo. Commercial clippers cost creators $240 to $1,400+ every single year. Clipify AI gives you every single capability completely free with zero credit gates.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>2. 100% Private & Local</h3>
+                    <p>Your raw footage never uploads to third-party cloud servers. No waiting in queue behind hundreds of other users. Clip 5-hour gameplay or private podcasts with 100% confidentiality.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-satellite-dish"></i></div>
+                    <h3>3. Live Studio (Real-Time OBS Clipper)</h3>
+                    <p>No paid cloud clipper supports local livestream clipping. Connect OBS directly via RTMP (<code>rtmp://127.0.0.1:1935/live</code>) or stream URLs to auto-detect hype moments while you play.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>4. Clippy AI Assistant Co-Pilot</h3>
+                    <p>Tucked neatly on your screen edge. Benchmarks your local Ollama models (Qwen 2.5, Llama 3.2, Mistral) and deep-links automatically to any tool when you ask for guidance.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-friends"></i></div>
+                    <h3>5. Smart Solo & Dual Split Screen</h3>
+                    <p>Frames 2 speakers with natural headroom. If only 1 speaker is in frame, it automatically falls back to full-height 9:16 solo vertical framing—never slicing a solo host in half.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h3>6. Anti-Burst Lanczos Upscaler</h3>
+                    <p>Zero blurry re-encodes. Uses lossless intermediate trimming (<code>-crf 0</code>) and Lanczos scaling with unsharp masking to prevent compression pixel blowout in high-motion scenes.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-closed-captioning"></i></div>
+                    <h3>7. 8 Multi-Color Caption Styles &amp; 13+ Fonts</h3>
+                    <p>Dynamic Multi-Color (Viral Mix), Viral Yellow Punch, Hormozi Bold, Cyan Pop, Typewriter Retro &amp; more—with 13+ fonts (Montserrat, Impact, Georgia, Comic Sans, None) and an interactive drag/resize 9:16 Caption Playground.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-microphone-lines"></i></div>
+                    <h3>8. Faceless Story Narration Studio</h3>
+                    <p>Generate viral Reddit, horror, or motivational scripts with local AI and synthesize hyper-realistic Kokoro neural speech over engaging background gameplay with sub-2ms audio previews.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-film"></i></div>
+                    <h3>9. Pro Video Editor &amp; Visual Cropper</h3>
+                    <p>CapCut-style timeline editor with Trim, Split, Delete Left/Right, Visual Screen Crop, Aspect Ratios (9:16, 16:9, 1:1, 4:5), Rotate/Flip, Speed, Audio Fade, Color Filters, and Text Overlays on Desktop &amp; Android.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                    <h3>10. Trending Streams &amp; Android App (v6.0.15)</h3>
+                    <p>Discover live streams &amp; viral gameplay across YouTube, Twitch, and Kick with 1-click clipping, plus the standalone Android APK with on-device Media3 4K rendering &amp; 1-tap updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Comparison Table with Paid Clippers -->
+    <section id="comparison" class="section comparison">
+        <div class="container">
+            <div class="section-badge">HEAD-TO-HEAD BATTLE</div>
+            <h2 class="section-heading">Clipify AI vs The Paid Competition</h2>
+            <p class="section-subheading">See why content creators are ditching cloud subscriptions for Clipify AI.</p>
+
+            <div class="table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>OpusClip</th>
+                            <th>Munch</th>
+                            <th>Submagic</th>
+                            <th>Klap</th>
+                            <th>Vizard.ai</th>
+                            <th class="highlight">🏆 Clipify AI (v6.0.15)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monthly Price</strong></td>
+                            <td>$19 – $49/mo</td>
+                            <td>$49 – $119/mo</td>
+                            <td>$20 – $50/mo</td>
+                            <td>$29 – $79/mo</td>
+                            <td>$16 – $32/mo</td>
+                            <td class="highlight"><strong>100% Free ($0/mo)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Annual Cost</strong></td>
+                            <td>$228 – $588/yr</td>
+                            <td>$588 – $1,428/yr</td>
+                            <td>$240 – $600/yr</td>
+                            <td>$348 – $948/yr</td>
+                            <td>$192 – $384/yr</td>
+                            <td class="highlight"><strong>$0 (Free Forever)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Video Privacy</strong></td>
+                            <td>Uploaded to Cloud</td>
+                            <td>Uploaded to Cloud</td>
+                            <td>Uploaded to Cloud</td>
+                            <td>Uploaded to Cloud</td>
+                            <td>Uploaded to Cloud</td>
+                            <td class="highlight"><strong>100% Local (Never Leaves PC)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Video Limits</strong></td>
+                            <td>60–150 min/mo</td>
+                            <td>Credit limited</td>
+                            <td>20–40 videos/mo</td>
+                            <td>10–30 videos/mo</td>
+                            <td>120–300 min/mo</td>
+                            <td class="highlight"><strong>Unlimited Video Length</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Watermarks</strong></td>
+                            <td>Yes (Free plan)</td>
+                            <td>Yes (Free plan)</td>
+                            <td>Yes (Free plan)</td>
+                            <td>Yes (Free plan)</td>
+                            <td>Yes (Free plan)</td>
+                            <td class="highlight"><strong>Zero Watermarks Ever</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>OBS Live Stream Clipper</strong></td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td class="highlight"><strong>✅ Built-in Live Studio (RTMP)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Built-in AI Assistant</strong></td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td class="highlight"><strong>✅ Clippy AI Sidekick</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Solo Smart Fallback</strong></td>
+                            <td>❌ Cuts in half</td>
+                            <td>❌ Cuts in half</td>
+                            <td>❌ Cuts in half</td>
+                            <td>❌ Fails</td>
+                            <td>❌ Cuts in half</td>
+                            <td class="highlight"><strong>✅ Auto 9:16 Full Solo</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Draggable Split Resizer</strong></td>
+                            <td>❌ Fixed 50/50</td>
+                            <td>❌ Fixed 50/50</td>
+                            <td>❌ Fixed 50/50</td>
+                            <td>❌ Fixed 50/50</td>
+                            <td>❌ Fixed 50/50</td>
+                            <td class="highlight"><strong>✅ Draggable 30% to 70%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anti-Burst Lanczos Upscaler</strong></td>
+                            <td>❌ Fixed bitrate</td>
+                            <td>❌ Compressed</td>
+                            <td>❌ Compressed</td>
+                            <td>❌ Compressed</td>
+                            <td>❌ Compressed</td>
+                            <td class="highlight"><strong>✅ 4 Precision Profiles</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Faceless Narrator TTS</strong></td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td>❌ None</td>
+                            <td class="highlight"><strong>✅ Kokoro Neural Speech</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Works 100% Offline</strong></td>
+                            <td>❌ Requires Web</td>
+                            <td>❌ Requires Web</td>
+                            <td>❌ Requires Web</td>
+                            <td>❌ Requires Web</td>
+                            <td>❌ Requires Web</td>
+                            <td class="highlight"><strong>✅ Full Offline Execution</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Studio Section -->
+    <section id="live-studio" class="section live-studio-section">
+        <div class="container">
+            <div class="live-studio-layout">
+                <div class="live-studio-content">
+                    <div class="section-badge live-badge"><i class="fas fa-circle"></i> REAL-TIME STREAMING</div>
+                    <h2>Live Studio: Clip Livestreams In Real-Time</h2>
+                    <p>Never lose a legendary stream moment again. Live Studio monitors your gameplay feed, detects climax reactions and audio spikes, and compiles ready-to-publish vertical clips while you stream.</p>
+                    <ul class="live-feature-list">
+                        <li><i class="fas fa-check"></i> Built-in RTMP Server for instant 1-click OBS connection (<code>rtmp://127.0.0.1:1935/live</code>)</li>
+                        <li><i class="fas fa-check"></i> Intelligent streamer facecam spatial isolation from in-game characters</li>
+                        <li><i class="fas fa-check"></i> 15s, 30s, and 60s instant manual snapshot triggers</li>
+                        <li><i class="fas fa-check"></i> Rolling buffer with zero streaming latency and zero GPU stutter</li>
+                    </ul>
+                </div>
+                <div class="live-studio-preview">
+                    <img src="img/live_studio.png" alt="Clipify AI Live Studio" class="rounded-preview" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clippy AI Section -->
+    <section id="clippy-ai" class="section clippy-section">
+        <div class="container">
+            <div class="clippy-layout">
+                <div class="clippy-preview-col">
+                    <div class="clippy-card">
+                        <div class="clippy-header">
+                            <div class="clippy-avatar-box">
+                                <img src="img/icon.png" alt="Clippy AI" class="clippy-avatar">
+                                <span class="clippy-online-dot"></span>
+                            </div>
+                            <div class="clippy-meta">
+                                <h4>Clippy AI</h4>
+                                <span>Powered by local Ollama</span>
+                            </div>
+                        </div>
+                        <div class="clippy-body">
+                            <div class="clippy-msg clippy-user">How do I clip my OBS livestream?</div>
+                            <div class="clippy-msg clippy-bot">
+                                Simply open Live Studio, copy the RTMP URL into OBS Settings → Stream, and start streaming! Clipify AI will automatically detect hype moments.<br><br>
+                                <em>Tip: Click <strong>App Guide</strong> on the left menu for a step-by-step tour!</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clippy-content-col">
+                    <div class="section-badge"><i class="fas fa-comment-dots"></i> SMART SIDEKICK</div>
+                    <h2>Meet Clippy AI: Your Private Co-Pilot</h2>
+                    <p>Tucked neatly on the right edge of your screen, Clippy AI is always ready to answer questions, guide your workflow, and navigate the app for you.</p>
+                    <ul class="live-feature-list">
+                        <li><i class="fas fa-check"></i> <strong>Sleek Flush Toggle:</strong> Sits cleanly at the screen edge with zero control overlap</li>
+                        <li><i class="fas fa-check"></i> <strong>Deep-Link Navigation:</strong> Ask about live streams or beta features and Clippy will open the page for you</li>
+                        <li><i class="fas fa-check"></i> <strong>Conversational & Concise:</strong> Fast, natural human answers without robotic bullet dumps</li>
+                        <li><i class="fas fa-check"></i> <strong>Auto-Pairs with Fastest Model:</strong> Automatically benchmarks and routes queries to your fastest local model</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Studio Tour -->
+    <section id="screenshots" class="section screenshots-section">
+        <div class="container">
+            <div class="section-badge">DESKTOP TOUR</div>
+            <h2 class="section-heading">Built For Fast & Intuitive Creation</h2>
+            <p class="section-subheading">Explore the desktop workspaces included inside Clipify AI.</p>
+
+            <div class="screenshots-grid">
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">Create Studio</span>
+                        <img src="img/dashboard.png" alt="Create Studio Dashboard" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Main Clipping Studio</h3>
+                        <p>Import YouTube links or local video files, select local Ollama models, choose caption fonts, and trigger batch vertical Shorts generation.</p>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">Beta Lab</span>
+                        <img src="img/beta_testing.png" alt="Beta Lab Split Resizer" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Beta Testing Lab & Split Resizer</h3>
+                        <p>Interactively drag the split divider between 30% and 70%, add timed text overlays on the 9:16 frame, and test experimental features.</p>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">Faceless Studio</span>
+                        <img src="img/narration.png" alt="Narrate Studio" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Narrate Studio</h3>
+                        <p>Synthesize viral story scripts with local LLMs, choose neural Kokoro voices with instant audio previews, and render faceless gameplay shorts.</p>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">9:16 Editor</span>
+                        <img src="img/editor.png" alt="In-App 9:16 Video Editor" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Post-Render Editor & Branding</h3>
+                        <p>Real-time vertical video playback with draggable logo overlays, transparency control, scale adjustment, and chroma-key background removal.</p>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">Model Hub</span>
+                        <img src="img/model_hub.png" alt="Model Hub & Engine Manager" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Model Hub & Engine Manager</h3>
+                        <p>Discover, benchmark, and switch between Ollama models with live latency metrics and VRAM usage monitoring.</p>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-media">
+                        <span class="screenshot-badge">Library</span>
+                        <img src="img/projects.png" alt="Projects and Finished Shorts Library" loading="lazy">
+                    </div>
+                    <div class="screenshot-content">
+                        <h3>Project & Clips Archive</h3>
+                        <p>Organize, preview, rename, and publish finished vertical shorts with complete viral titles, descriptions, and hashtags.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="setup" class="section setup">
+        <div class="container">
+            <div class="setup-wrapper">
+                <div class="section-badge">DOWNLOAD & INSTALL</div>
+                <h2>Get Started with Clipify AI v4.0.11</h2>
+                <p class="setup-sub">Choose the setup method that works best for your system.</p>
+
+                <div class="setup-grid">
+                    <div class="setup-card featured">
+                        <span class="setup-tag"><i class="fas fa-star"></i> Recommended for Windows</span>
+                        <h3>1-Click Windows Installer</h3>
+                        <p>Complete self-contained bundle with interactive runner mini-game, automated dependency configuration, and desktop shortcuts.</p>
+
+                        <ul class="setup-steps-list">
+                            <li><i class="fas fa-check-circle"></i> Bundles Python 3.11 embedded runtime</li>
+                            <li><i class="fas fa-check-circle"></i> Configures FFmpeg, WhisperX, and PyTorch</li>
+                            <li><i class="fas fa-check-circle"></i> Auto-detects local Ollama models</li>
+                            <li><i class="fas fa-check-circle"></i> Creates Desktop & Start Menu shortcuts</li>
+                        </ul>
+
+                        <div class="hash-box">
+                            <strong>SHA-256 Checksum:</strong><br>
+                            <code>12923754E3F42629A6E412B2E49A40908D9A19147B7F0ED63596C3508B4D9DE4</code>
+                        </div>
+
+                        <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/Clipify.AI.Setup.6.0.23.exe"
+                            class="btn btn-primary" style="justify-content: center; width: 100%;">
+                            <i class="fas fa-download"></i> Download Clipify.AI.Setup.6.0.23.exe
+                        </a>
+
+                        <div style="margin-top: 0.75rem;">
+                            <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/Clipify.AI.v6.0.16.apk"
+                                class="btn btn-secondary" style="justify-content: center; width: 100%;">
+                                <i class="fab fa-android"></i> Download Android APK (6.0.16)
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases/download/v6.0.23/update-v6.0.23.zip"
+                               style="color: #10b981; font-size: 0.88rem; text-decoration: underline;">
+                               <i class="fas fa-bolt"></i> Already installed? Download Fast Update ZIP (v6.0.23)
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <span class="setup-tag" style="background: rgba(255,255,255,0.08); color: #cbd5e1;"><i
+                                class="fas fa-code"></i> Developers</span>
+                        <h3>Manual Setup From Source</h3>
+                        <p>Run directly with custom virtual environments, CUDA acceleration, and developer tools.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>PowerShell</span>
+                                <button class="copy-btn" title="Copy Commands"><i class="far fa-copy"></i></button>
+                            </div>
+                            <pre><code>git clone https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE.git
+cd Clipify-AI-Video-Clipper-FREE
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-runtime.txt
+ollama pull qwen2.5:3b
+python app.py</code></pre>
+                        </div>
+
+                        <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-secondary" style="justify-content: center; width: 100%;">
+                            <i class="fab fa-github"></i> View GitHub Repository
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="img/icon.png" alt="Clipify AI Logo" style="width: 28px; height: 28px; vertical-align: middle; margin-right: 8px;">
+                <span style="font-weight: 700; font-size: 1.2rem; color: #fff;">Clipify <span style="color: #10b981;">AI</span></span>
+                <p>Automating viral video creation with 100% local, open-source AI.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE" target="_blank"
+                    rel="noopener noreferrer" title="GitHub Repository"><i class="fab fa-github"></i></a>
+                <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/releases" target="_blank"
+                    rel="noopener noreferrer" title="Releases"><i class="fas fa-tag"></i></a>
+                <a href="https://ig.me/j/AQj1lYCWh_iV_S7J/" target="_blank"
+                    rel="noopener noreferrer" title="Instagram Community"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com/sherlock-dev-ai/Clipify-AI-Video-Clipper-FREE/blob/main/LICENSE"
+                    target="_blank" rel="noopener noreferrer" title="License"><i class="fas fa-balance-scale"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Clipify AI. Released under CC BY-NC 4.0 License. Free for all creators.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
